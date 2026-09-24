@@ -223,9 +223,9 @@ const slides: Slide[] = [
           <p className={`${Sub} text-muted`}>Behind the bill:</p>
         </Rise>
         <div className="mt-8 space-y-4">
-          {["Seats nobody opens.", "Agents running all weekend.", "Two tools doing one job."].map((t) => (
+          {["Tools nobody uses.", "Agents running all weekend for no reason.", "Two AI subscriptions doing one job."].map((t) => (
             <Rise key={t}>
-              <p className="display text-balance text-[clamp(2.75rem,5.6vw,5.75rem)] text-ink">{t}</p>
+              <p className="display text-balance text-[clamp(2.25rem,3.8vw,4.25rem)] text-ink">{t}</p>
             </Rise>
           ))}
         </div>
