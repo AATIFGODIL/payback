@@ -8,12 +8,11 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
   const { team: teamParam } = await searchParams;
   const { team, members } = peopleInTeam(typeof teamParam === "string" ? teamParam : undefined);
   const s = stats(members);
-  const count = `${members.length} ${members.length === 1 ? "person" : "people"}`;
 
   return (
     <div className="mx-auto max-w-[1320px] px-5 pb-24 pt-2 md:px-10 md:pt-4">
       {/* Pinned while scrolling */}
-      <div className="material sticky top-20 z-20 -mx-5 flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 md:-mx-10 md:px-10 lg:top-0">
+      <div className="material sticky top-20 z-20 -mx-5 flex flex-wrap items-center justify-between gap-4 px-5 py-4 md:-mx-10 md:px-10 lg:top-0">
         <div>
           <p className="mb-2 inline-flex items-center rounded-full border border-line bg-fill px-4 py-1.5 text-[1.125rem] font-semibold text-ink">
             {company.name} · {company.month}
@@ -24,11 +23,8 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
           <TeamSelect />
         </Suspense>
       </div>
-      <p className="mt-6 max-w-[860px] text-[1.25rem] text-muted">
-        {count}. Open anyone to see how they use AI, and email them suggestions.
-      </p>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-3">
+      <div className="mt-4 grid gap-5 sm:grid-cols-3">
         <Kpi label="People" value={String(members.length)} sub={`using ${s.toolCount} paid AI tools`} />
         <Kpi label="AI spend" value={money(s.spend)} sub="this month" />
         <Kpi label="Could be saved" value={money(s.saving)} sub={`a month · ${s.suggestions} suggestions`} dark />
