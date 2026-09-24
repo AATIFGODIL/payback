@@ -98,9 +98,9 @@ export default function Profile({ person }: { person: Person }) {
                     : `Not used · last opened ${tool.lastUsed}`}
                 </p>
                 <p className="num text-right text-[1.375rem] font-semibold text-ink">{money(tool.monthlyCost)}</p>
-                <div className="order-4 col-span-2 mt-2 h-3 overflow-hidden rounded-full bg-[#ececef] md:col-span-3">
+                <div className="order-4 col-span-2 mt-2 h-3 overflow-hidden rounded-full bg-track md:col-span-3">
                   <div
-                    className={`bar h-full rounded-full ${tool.activeDays === 0 ? "bg-[#9a9aa0]" : "bg-ink"}`}
+                    className={`bar h-full rounded-full ${tool.activeDays === 0 ? "bg-dim" : "bg-ink"}`}
                     style={{ width: `${Math.max((tool.monthlyCost / maxTool) * 100, 1.5)}%` }}
                   />
                 </div>
@@ -162,7 +162,7 @@ export default function Profile({ person }: { person: Person }) {
                   transition={{ ...spring, delay: 0.3 + i * 0.08 }}
                   className="grid grid-cols-[auto_1fr] gap-5 rounded-[var(--radius)] bg-fill p-7 md:grid-cols-[auto_1fr_auto] md:items-center md:gap-8"
                 >
-                  <span className="num flex h-12 w-12 items-center justify-center rounded-full bg-ink text-[1.375rem] font-bold text-white">
+                  <span className="num flex h-12 w-12 items-center justify-center rounded-full bg-ink text-[1.375rem] font-bold text-on-ink">
                     {i + 1}
                   </span>
                   <div>
@@ -255,7 +255,7 @@ function EmailSheet({
   return (
     <>
       <motion.div
-        className="fixed inset-0 z-40 bg-black/40"
+        className="fixed inset-0 z-40 bg-black/70"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -268,7 +268,7 @@ function EmailSheet({
         role="dialog"
         aria-modal="true"
         aria-label={`Email to ${person.name}`}
-        className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[92vh] max-w-[920px] overflow-y-auto rounded-t-[36px] bg-white px-6 pb-8 pt-8 shadow-[0_-20px_60px_rgba(0,0,0,0.18)] outline-none md:px-12 md:pt-10"
+        className="fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[92vh] max-w-[920px] overflow-y-auto rounded-t-[36px] bg-card px-6 pb-8 pt-8 shadow-[0_-20px_60px_rgba(0,0,0,0.18)] outline-none md:px-12 md:pt-10"
         initial={{ y: "100%" }}
         animate={{ y: 0 }}
         exit={{ y: "100%" }}
@@ -280,7 +280,7 @@ function EmailSheet({
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
-              className="flex h-24 w-24 items-center justify-center rounded-full bg-ink text-[3rem] text-white"
+              className="flex h-24 w-24 items-center justify-center rounded-full bg-ink text-[3rem] text-on-ink"
             >
               ✓
             </motion.span>
@@ -302,7 +302,7 @@ function EmailSheet({
               id="subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
-              className="mt-2 w-full rounded-2xl border-2 border-line bg-white px-5 py-4 text-[1.375rem] text-ink focus:border-ink focus:outline-none"
+              className="mt-2 w-full rounded-2xl border-2 border-line bg-card px-5 py-4 text-[1.375rem] text-ink focus:border-ink focus:outline-none"
             />
 
             <label className="mt-6 block text-[1.25rem] font-semibold text-ink" htmlFor="body">
@@ -313,7 +313,7 @@ function EmailSheet({
               value={body}
               onChange={(e) => setBody(e.target.value)}
               rows={13}
-              className="mt-2 w-full resize-y rounded-2xl border-2 border-line bg-white px-5 py-4 text-[1.25rem] leading-relaxed text-ink focus:border-ink focus:outline-none"
+              className="mt-2 w-full resize-y rounded-2xl border-2 border-line bg-card px-5 py-4 text-[1.25rem] leading-relaxed text-ink focus:border-ink focus:outline-none"
             />
 
             <div className="mt-8 flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-between">

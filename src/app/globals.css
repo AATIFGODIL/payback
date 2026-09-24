@@ -2,18 +2,31 @@
 
 /* Black and white. Nothing under 18px. */
 :root {
-  --bg: #ffffff;
-  --ink: #000000;
-  --text: #111111;
-  --muted: #3a3a3c; /* still ~11:1 on white */
-  --line: #e2e2e5;
-  --fill: #f5f5f7;
+  /* Dark mode. White on black. Nothing under 18px. */
+  --bg: #000000;
+  --card: #111113;
+  --fill: #1c1c1e;
+  --hover: #2c2c2e;
+  --track: #2c2c2e;
+  --bar-dim: #48484a;
+  --dim: #7c7c82;
+  --ink: #ffffff;
+  --on-ink: #000000;
+  --text: #f5f5f7;
+  --muted: #b0b0b6; /* ~10:1 on black */
+  --line: #2c2c2e;
   --radius: 28px;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-hover: var(--hover);
+  --color-track: var(--track);
+  --color-bar-dim: var(--bar-dim);
+  --color-dim: var(--dim);
+  --color-on-ink: var(--on-ink);
   --color-ink: var(--ink);
   --color-text: var(--text);
   --color-muted: var(--muted);
@@ -69,7 +82,7 @@ body {
   padding: 0 2rem;
   border-radius: 999px;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   font-size: 1.375rem; /* 22px */
   font-weight: 600;
   transition: transform 100ms ease-out, opacity 150ms ease-out;
@@ -92,13 +105,13 @@ body {
 }
 
 .material {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(0, 0, 0, 0.86);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #ececef 0%, #f6f6f8 50%, #ececef 100%);
+  background: linear-gradient(90deg, #1c1c1e 0%, #2c2c2e 50%, #1c1c1e 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
   border-radius: 12px;
@@ -113,7 +126,7 @@ body {
   .pressable, .btn { transition: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .material { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .material { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
 /* Chart bars grow in once, from their base */

@@ -22,7 +22,7 @@ export function TeamLinks({ variant }: { variant: "sidebar" | "chips" }) {
               key={t.slug || "all"}
               href={t.slug ? `/?team=${t.slug}` : "/"}
               className={`pressable rounded-full px-5 py-2.5 text-[1.125rem] font-semibold ${
-                active ? "bg-ink text-white" : "bg-fill text-ink hover:bg-[#e8e8ec]"
+                active ? "bg-ink text-on-ink" : "bg-fill text-ink hover:bg-hover"
               }`}
             >
               {t.name}
@@ -42,11 +42,11 @@ export function TeamLinks({ variant }: { variant: "sidebar" | "chips" }) {
             <Link
               href={t.slug ? `/?team=${t.slug}` : "/"}
               className={`pressable flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-[1.125rem] ${
-                active ? "bg-ink text-white" : "text-ink hover:bg-[#e8e8ec]"
+                active ? "bg-ink text-on-ink" : "text-ink hover:bg-hover"
               }`}
             >
               <span className="font-semibold leading-snug">{t.name}</span>
-              <span className={`num shrink-0 ${active ? "text-white/85" : "text-muted"}`}>{money(t.spend)}</span>
+              <span className={`num shrink-0 ${active ? "text-on-ink/85" : "text-muted"}`}>{money(t.spend)}</span>
             </Link>
           </li>
         );

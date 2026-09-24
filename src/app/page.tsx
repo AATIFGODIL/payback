@@ -91,7 +91,7 @@ export default async function Overview({ searchParams }: PageProps<"/">) {
               <span className="h-5 w-5 rounded-[6px] bg-ink" /> Used
             </span>
             <span className="flex items-center gap-2.5">
-              <span className="h-5 w-5 rounded-[6px] border-[3px] border-dashed border-[#9a9aa0]" /> Not used this month
+              <span className="h-5 w-5 rounded-[6px] border-[3px] border-dashed border-dim" /> Not used this month
             </span>
           </div>
           {unusedTools.length > 0 && (
