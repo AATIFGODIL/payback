@@ -10,21 +10,24 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
   const s = stats(members);
 
   return (
-    <div className="mx-auto max-w-[1320px] px-5 pb-24 pt-2 md:px-10 md:pt-4">
-      {/* Pinned while scrolling */}
-      <div className="material sticky top-20 z-20 -mx-5 flex flex-wrap items-center justify-between gap-4 px-5 py-4 md:-mx-10 md:px-10 lg:top-0">
-        <div>
-          <p className="mb-2 inline-flex items-center rounded-full border border-line bg-fill px-4 py-1.5 text-[1.125rem] font-semibold text-ink">
-            {company.name} · {company.month}
-          </p>
-          <h1 className="heading text-[2rem] text-ink md:text-[2.5rem]">{team ? `People in ${team.name}` : "People"}</h1>
+    <div className="mx-auto max-w-[1320px] px-5 pb-24 md:px-10">
+      {/* Only the team filter stays pinned while scrolling */}
+      <div className="sticky top-24 z-20 flex justify-end pt-6 lg:top-5 lg:h-0 lg:pt-0">
+        <div className="material rounded-full border border-line py-1.5 pl-5 pr-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.10)] lg:mt-9">
+          <Suspense>
+            <TeamSelect />
+          </Suspense>
         </div>
-        <Suspense>
-          <TeamSelect />
-        </Suspense>
       </div>
 
-      <div className="mt-4 grid gap-5 sm:grid-cols-3">
+      <div className="pt-6 lg:pr-[400px] lg:pt-8">
+        <p className="mb-2 inline-flex items-center rounded-full border border-line bg-fill px-4 py-1.5 text-[1.125rem] font-semibold text-ink">
+          {company.name} · {company.month}
+        </p>
+        <h1 className="display text-[2.75rem] text-ink md:text-[3.5rem]">{team ? `People in ${team.name}` : "People"}</h1>
+      </div>
+
+      <div className="mt-8 grid gap-5 sm:grid-cols-3">
         <Kpi label="People" value={String(members.length)} sub={`using ${s.toolCount} paid AI tools`} />
         <Kpi label="AI spend" value={money(s.spend)} sub="this month" />
         <Kpi label="Could be saved" value={money(s.saving)} sub={`a month · ${s.suggestions} suggestions`} dark />
