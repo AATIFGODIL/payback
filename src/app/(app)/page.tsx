@@ -43,8 +43,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
       {/* Title */}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="mb-3 inline-flex items-center gap-2.5 rounded-full border border-line bg-fill px-4 py-1.5 text-[1.125rem] font-semibold text-ink">
-            <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
+          <p className="mb-3 inline-flex items-center rounded-full border border-line bg-fill px-4 py-1.5 text-[1.125rem] font-semibold text-ink">
             {company.name} · {company.month}
           </p>
           <h1 className="display text-[2.75rem] text-ink md:text-[3.5rem]">{team ? team.name : "AI spend"}</h1>
