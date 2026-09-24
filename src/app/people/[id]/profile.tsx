@@ -47,14 +47,15 @@ export default function Profile({ person }: { person: Person }) {
 
   const analysis = result?.analysis;
   const total = monthlyCost(person);
+  const maxTool = Math.max(...person.tools.map((t) => t.monthlyCost));
   const saving = analysis?.suggestions.reduce((s, x) => s + x.monthlySaving, 0) ?? 0;
   const hasSuggestions = (analysis?.suggestions.length ?? 0) > 0;
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="mx-auto max-w-[1240px] px-5 pb-48 pt-10 md:px-12 md:pt-14">
+      <div className="mx-auto max-w-[1240px] px-5 pb-48 pt-10 md:px-10 md:pt-12">
         <Link href="/" className="pressable inline-flex min-h-12 items-center text-[1.25rem] font-semibold text-ink">
-          ← All people
+          ← Overview
         </Link>
 
         {/* Header */}
@@ -97,6 +98,12 @@ export default function Profile({ person }: { person: Person }) {
                     : `Not used · last opened ${tool.lastUsed}`}
                 </p>
                 <p className="num text-right text-[1.375rem] font-semibold text-ink">{money(tool.monthlyCost)}</p>
+                <div className="order-4 col-span-2 mt-2 h-3 overflow-hidden rounded-full bg-[#ececef] md:col-span-3">
+                  <div
+                    className={`bar h-full rounded-full ${tool.activeDays === 0 ? "bg-[#9a9aa0]" : "bg-ink"}`}
+                    style={{ width: `${Math.max((tool.monthlyCost / maxTool) * 100, 1.5)}%` }}
+                  />
+                </div>
               </li>
             ))}
           </ul>
@@ -177,7 +184,7 @@ export default function Profile({ person }: { person: Person }) {
       </div>
 
       {/* Sticky action bar */}
-      <div className="material fixed inset-x-0 bottom-0 z-20 border-t border-line">
+      <div className="material fixed inset-x-0 bottom-0 z-20 border-t border-line lg:left-[300px]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-5 md:flex-row md:items-center md:justify-between md:px-12">
           <p className="num text-[1.375rem] font-semibold text-ink">
             {!analysis

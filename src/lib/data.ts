@@ -452,3 +452,50 @@ export function totals() {
 }
 
 export const money = (n: number) => `$${n.toLocaleString("en-AU")}`;
+
+// ---- Teams, filters and chart helpers ----
+
+export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+export const teams = Array.from(new Set(people.map((p) => p.team)))
+  .map((name) => {
+    const members = people.filter((p) => p.team === name);
+    return { name, slug: slug(name), count: members.length, spend: members.reduce((s, p) => s + monthlyCost(p), 0) };
+  })
+  .sort((a, b) => b.spend - a.spend);
+
+export function peopleInTeam(teamSlug?: string) {
+  const team = teams.find((t) => t.slug === teamSlug);
+  return { team, members: team ? people.filter((p) => p.team === team.name) : people };
+}
+
+export const toolLabel = (name: string) => name.replace(/ \(.+\)/, "");
+
+// Example trend: each month's spend as a share of September's.
+export const trendMonths = ["Apr", "May", "Jun", "Jul", "Aug", "Sep"];
+const trendShare = [0.58, 0.66, 0.73, 0.8, 0.88, 1];
+
+export function stats(members: Person[]) {
+  const spend = members.reduce((s, p) => s + monthlyCost(p), 0);
+  const saving = members.reduce((s, p) => s + monthlySaving(p), 0);
+  const suggestions = members.reduce((s, p) => s + p.opportunities.length, 0);
+  const allTools = members.flatMap((p) => p.tools);
+  const unused = allTools.filter((t) => t.activeDays === 0);
+  const trend = trendShare.map((share, i) => ({ month: trendMonths[i], spend: Math.round(spend * share) }));
+  const lastMonth = trend[trend.length - 2].spend;
+
+  const byTool = new Map<string, number>();
+  for (const t of allTools) byTool.set(toolLabel(t.name), (byTool.get(toolLabel(t.name)) ?? 0) + t.monthlyCost);
+
+  return {
+    spend,
+    saving,
+    suggestions,
+    toolCount: allTools.length,
+    unusedCount: unused.length,
+    unusedCost: unused.reduce((s, t) => s + t.monthlyCost, 0),
+    changePct: lastMonth ? Math.round(((spend - lastMonth) / lastMonth) * 100) : 0,
+    trend,
+    byTool: [...byTool.entries()].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value),
+  };
+}
