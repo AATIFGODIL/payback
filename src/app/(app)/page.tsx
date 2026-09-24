@@ -52,9 +52,6 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
           <TeamSelect />
         </Suspense>
       </div>
-      <p className="mt-3 max-w-[860px] text-[1.25rem] text-muted">
-        {members.length} {members.length === 1 ? "person" : "people"}. Tracked on company devices and AI accounts. Usage and cost only, never prompts or content.
-      </p>
 
       {/* KPIs */}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
