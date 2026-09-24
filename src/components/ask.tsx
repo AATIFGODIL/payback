@@ -51,7 +51,7 @@ export default function AskPayback({ team }: { team?: string }) {
   const mentioned = answer ? people.filter((p) => answer.includes(p.name)) : [];
 
   return (
-    <section className="mt-5 rounded-[24px] border-2 border-ink bg-card p-7 md:p-8">
+    <section className="mt-5 rounded-[24px] border-2 border-accent bg-card p-7 md:p-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="heading text-[1.5rem] text-ink">Ask Payback</h2>
         <p className="text-[1.125rem] text-muted">Answers use this month&apos;s tracking data</p>
@@ -70,7 +70,7 @@ export default function AskPayback({ team }: { team?: string }) {
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="Ask about your team's AI spend"
           aria-label="Ask a question"
-          className="min-h-16 flex-1 rounded-full border-2 border-line bg-card px-7 text-[1.375rem] text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+          className="min-h-16 flex-1 rounded-full border-2 border-line bg-card px-7 text-[1.375rem] text-ink placeholder:text-muted focus:border-accent focus:outline-none"
         />
         <button type="submit" className="btn" disabled={loading || !question.trim()}>
           {loading ? "Thinking…" : "Ask"}
@@ -85,7 +85,7 @@ export default function AskPayback({ team }: { team?: string }) {
             onClick={() => ask(q)}
             disabled={loading}
             className={`pressable rounded-full px-5 py-2.5 text-left text-[1.125rem] font-semibold ${
-              asked === q ? "bg-ink text-on-ink" : "bg-fill text-ink hover:bg-hover"
+              asked === q ? "bg-accent text-white" : "bg-accent-soft text-accent hover:bg-[#dbe9fb]"
             }`}
           >
             {q}

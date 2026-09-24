@@ -92,15 +92,15 @@ export default function Profile({ person }: { person: Person }) {
                 className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-b border-line py-5 md:grid-cols-[1.4fr_1fr_auto]"
               >
                 <p className="text-[1.375rem] font-semibold text-ink">{tool.name}</p>
-                <p className="num order-3 col-span-2 text-[1.25rem] text-muted md:order-none md:col-span-1">
+                <p className={`num order-3 col-span-2 text-[1.25rem] md:order-none md:col-span-1 ${tool.activeDays === 0 ? "font-semibold text-warn" : "text-muted"}`}>
                   {tool.activeDays > 0
                     ? `Used ${tool.activeDays} of ${company.workingDays} working days`
-                    : `Not used · last opened ${tool.lastUsed}`}
+                    : `⚠ Not used · last opened ${tool.lastUsed}`}
                 </p>
                 <p className="num text-right text-[1.375rem] font-semibold text-ink">{money(tool.monthlyCost)}</p>
                 <div className="order-4 col-span-2 mt-2 h-3 overflow-hidden rounded-full bg-track md:col-span-3">
                   <div
-                    className={`bar h-full rounded-full ${tool.activeDays === 0 ? "bg-dim" : "bg-ink"}`}
+                    className={`bar h-full rounded-full ${tool.activeDays === 0 ? "bg-warn" : "bg-accent"}`}
                     style={{ width: `${Math.max((tool.monthlyCost / maxTool) * 100, 1.5)}%` }}
                   />
                 </div>
@@ -169,7 +169,7 @@ export default function Profile({ person }: { person: Person }) {
                     <p className="text-[1.5rem] font-semibold leading-snug text-ink">{s.title}</p>
                     <p className="mt-1 text-[1.25rem] text-muted">{s.detail}</p>
                   </div>
-                  <p className="num col-start-2 text-[1.375rem] font-bold text-ink md:col-start-auto md:text-right">
+                  <p className={`num col-start-2 text-[1.375rem] font-bold md:col-start-auto md:text-right ${s.monthlySaving > 0 ? "text-save" : "text-muted"}`}>
                     {s.monthlySaving > 0 ? `Saves ${money(s.monthlySaving)}/mo` : "No cost"}
                   </p>
                 </motion.li>
@@ -186,7 +186,7 @@ export default function Profile({ person }: { person: Person }) {
       {/* Sticky action bar */}
       <div className="material fixed inset-x-0 bottom-0 z-20 border-t border-line lg:left-[300px]">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-5 md:flex-row md:items-center md:justify-between md:px-12">
-          <p className="num text-[1.375rem] font-semibold text-ink">
+          <p className={`num text-[1.375rem] font-semibold ${saving > 0 ? "text-save" : "text-ink"}`}>
             {!analysis
               ? "Preparing suggestions…"
               : saving > 0
@@ -280,7 +280,7 @@ function EmailSheet({
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
-              className="flex h-24 w-24 items-center justify-center rounded-full bg-ink text-[3rem] text-on-ink"
+              className="flex h-24 w-24 items-center justify-center rounded-full bg-save text-[3rem] text-white"
             >
               ✓
             </motion.span>

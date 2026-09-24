@@ -42,7 +42,7 @@ export default function PeopleTable({ members }: { members: Person[] }) {
                       <span className="block font-semibold text-ink">
                         {count} {count === 1 ? "suggestion" : "suggestions"}
                       </span>
-                      <span className="num block text-[1.125rem] text-muted">
+                      <span className={`num block text-[1.125rem] ${saving > 0 ? "font-semibold text-save" : "text-muted"}`}>
                         {saving > 0 ? `Saves ${money(saving)}/mo` : "Ways to improve"}
                       </span>
                     </>

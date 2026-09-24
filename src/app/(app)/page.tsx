@@ -86,17 +86,17 @@ export default async function Overview({ searchParams }: PageProps<"/">) {
           <SeatBlocks used={s.toolCount - s.unusedCount} total={s.toolCount} />
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[1.125rem] text-muted">
             <span className="flex items-center gap-2.5">
-              <span className="h-5 w-5 rounded-[6px] bg-ink" /> Used
+              <span className="h-5 w-5 rounded-[6px] bg-accent" /> Used
             </span>
             <span className="flex items-center gap-2.5">
-              <span className="h-5 w-5 rounded-[6px] border-[3px] border-dashed border-dim" /> Not used this month
+              <span className="h-5 w-5 rounded-[6px] border-[3px] border-dashed border-warn" /> Not used this month
             </span>
           </div>
           {unusedTools.length > 0 && (
             <ul className="mt-6 space-y-2 border-t border-line pt-5">
               {unusedTools.map((u) => (
                 <li key={u.tool + u.person} className="text-[1.25rem] text-ink">
-                  {u.tool} <span className="text-muted">· {u.person}</span>
+                  <span className="text-warn">⚠</span> {u.tool} <span className="text-muted">· {u.person}</span>
                 </li>
               ))}
             </ul>
@@ -104,7 +104,7 @@ export default async function Overview({ searchParams }: PageProps<"/">) {
         </Card>
         <Card title="Where the savings are" note="A month">
           {savings.length ? (
-            <BarList items={savings} format={money} />
+            <BarList items={savings} format={money} color="bg-save" />
           ) : (
             <p className="text-[1.375rem] font-semibold text-ink">✓ Nothing to change in this team.</p>
           )}

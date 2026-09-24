@@ -40,12 +40,12 @@ export function Kpi({
   return (
     <div
       className={`rounded-[24px] p-7 ${
-        dark ? "bg-ink text-on-ink shadow-[0_18px_40px_rgba(0,0,0,0.22)]" : "border border-line bg-card text-ink"
+        dark ? "bg-save text-white shadow-[0_18px_40px_rgba(27,127,59,0.28)]" : "border border-line bg-card text-ink"
       }`}
     >
-      <p className={`text-[1.25rem] ${dark ? "text-on-ink" : "text-muted"}`}>{label}</p>
+      <p className={`text-[1.25rem] ${dark ? "text-white" : "text-muted"}`}>{label}</p>
       <p className="num display mt-3 text-[2.75rem] md:text-[3rem]">{value}</p>
-      <p className={`mt-2 text-[1.125rem] ${dark ? "text-on-ink/85" : "text-muted"}`}>{sub}</p>
+      <p className={`mt-2 text-[1.125rem] ${dark ? "text-white/90" : "text-muted"}`}>{sub}</p>
     </div>
   );
 }
@@ -53,9 +53,11 @@ export function Kpi({
 export function BarList({
   items,
   format,
+  color = "bg-accent",
 }: {
   items: { label: string; value: number; href?: string; sub?: string }[];
   format: (n: number) => string;
+  color?: string;
 }) {
   const max = Math.max(...items.map((i) => i.value), 1);
   return (
@@ -81,7 +83,7 @@ export function BarList({
             </div>
             <div className="mt-2 h-3.5 overflow-hidden rounded-full bg-track">
               <div
-                className="bar h-full rounded-full bg-ink"
+                className={`bar h-full rounded-full ${color}`}
                 style={{ width: `${Math.max((item.value / max) * 100, 1.5)}%`, animationDelay: `${i * 60}ms` }}
               />
             </div>
@@ -100,11 +102,11 @@ export function ColumnChart({ data }: { data: { month: string; spend: number }[]
         const last = i === data.length - 1;
         return (
           <div key={d.month} className="flex flex-1 flex-col items-center justify-end gap-2">
-            <span className={`num text-[1.125rem] ${last ? "font-bold text-ink" : "font-semibold text-muted"}`}>
+            <span className={`num text-[1.125rem] ${last ? "font-bold text-accent" : "font-semibold text-muted"}`}>
               {shortMoney(d.spend)}
             </span>
             <div
-              className={`bar-v w-full max-w-[96px] rounded-t-[14px] ${last ? "bg-ink" : "bg-bar-dim"}`}
+              className={`bar-v w-full max-w-[96px] rounded-t-[14px] ${last ? "bg-accent" : "bg-bar-dim"}`}
               style={{ height: `${(d.spend / max) * 190}px`, animationDelay: `${i * 60}ms` }}
             />
             <span className={`text-[1.125rem] ${last ? "font-semibold text-ink" : "text-muted"}`}>{d.month}</span>
@@ -121,7 +123,7 @@ export function SeatBlocks({ used, total }: { used: number; total: number }) {
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={`h-10 w-10 rounded-[10px] ${i < used ? "bg-ink" : "border-[3px] border-dashed border-dim bg-card"}`}
+          className={`h-10 w-10 rounded-[10px] ${i < used ? "bg-accent" : "border-[3px] border-dashed border-warn bg-card"}`}
         />
       ))}
     </div>

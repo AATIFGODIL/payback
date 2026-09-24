@@ -424,7 +424,7 @@ const slides: Slide[] = [
         <Rise>
           <Link
             href="/"
-            className="pressable mt-12 inline-flex min-h-20 items-center rounded-full bg-white px-12 text-[2rem] font-bold text-black"
+            className="pressable mt-12 inline-flex min-h-20 items-center rounded-full bg-accent px-12 text-[2rem] font-bold text-white"
           >
             Open Payback →
           </Link>
@@ -442,7 +442,7 @@ const slides: Slide[] = [
           <p className={`${Sub} text-muted`}>At Tallwood, Payback found</p>
         </Rise>
         <Rise>
-          <p className="display mt-2 text-[clamp(5.5rem,15vw,13rem)] text-ink">
+          <p className="display mt-2 text-[clamp(5.5rem,15vw,13rem)] text-save">
             <CountUp to={52836} prefix="$" delay={0.45} />
           </p>
         </Rise>
