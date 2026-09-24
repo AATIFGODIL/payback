@@ -216,16 +216,16 @@ const slides: Slide[] = [
   {
     theme: "light",
     notes:
-      "Every team now buys its own AI: seats, API keys, agents. Finance sees one invoice, not what's behind it: seats nobody opens, an agent left running all weekend, two tools doing the same job.",
+      "Every team now buys its own AI: seats, API keys, agents. Finance sees one invoice, not what's behind it: seats nobody opens, an agent running all weekend, two tools doing the same job.",
     body: (
       <>
         <Rise>
           <p className={`${Sub} text-muted`}>Behind the bill:</p>
         </Rise>
         <div className="mt-8 space-y-4">
-          {["Seats nobody opens.", "Agents left running all weekend.", "Two tools doing one job."].map((t) => (
+          {["Seats nobody opens.", "Agents running all weekend.", "Two tools doing one job."].map((t) => (
             <Rise key={t}>
-              <p className={`${H} text-ink`}>{t}</p>
+              <p className="display text-balance text-[clamp(2.75rem,5.6vw,5.75rem)] text-ink">{t}</p>
             </Rise>
           ))}
         </div>
