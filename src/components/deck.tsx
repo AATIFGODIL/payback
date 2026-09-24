@@ -115,25 +115,30 @@ const slides: Slide[] = [
   {
     theme: "light",
     notes:
-      "This matters today. 60% of respondents in McKinsey's 2026 survey expect their organisations to increase AI investment, but only 37% report a positive impact on company-wide operating profit.",
+      "And this isn't just one CFO. In McKinsey's 2026 State of AI survey, 60% of respondents expect their organisation to spend more on AI. But only 37% say it has improved company-wide operating profit. Spending is going up. Proof isn't.",
     body: (
       <>
-        <div className="grid gap-12 md:grid-cols-2">
-          <Rise>
-            <p className="display text-[clamp(6rem,14vw,12rem)] text-ink">
-              <CountUp to={60} suffix="%" delay={0.4} />
+        <Rise>
+          <p className={`${H2} text-ink`}>
+            Spending is going up. <span className={Grey}>Proof isn&apos;t.</span>
+          </p>
+        </Rise>
+        <div className="mt-12 grid gap-10 md:grid-cols-2">
+          <Rise className="border-t-[3px] border-ink pt-6">
+            <p className="display text-[clamp(5rem,11vw,9.5rem)] text-ink">
+              <CountUp to={60} suffix="%" delay={0.6} />
             </p>
-            <p className={`${Sub} mt-2 text-ink`}>expect to increase AI investment</p>
+            <p className={`${Sub} mt-3 max-w-[16ch] text-ink`}>plan to spend more on AI</p>
           </Rise>
-          <Rise>
-            <p className={`display text-[clamp(6rem,14vw,12rem)] ${Grey}`}>
-              <CountUp to={37} suffix="%" delay={0.7} />
+          <Rise className={`border-t-[3px] border-[#c7c7cc] pt-6`}>
+            <p className={`display text-[clamp(5rem,11vw,9.5rem)] ${Grey}`}>
+              <CountUp to={37} suffix="%" delay={0.9} />
             </p>
-            <p className={`${Sub} mt-2 text-ink`}>report a positive impact on company-wide operating profit</p>
+            <p className={`${Sub} mt-3 max-w-[18ch] text-ink`}>see it in company-wide profit</p>
           </Rise>
         </div>
         <Rise>
-          <p className="mt-14 text-[1.5rem] text-muted">Source: McKinsey, The State of AI, 2026</p>
+          <p className="mt-10 text-[1.5rem] text-muted">Source: McKinsey, The State of AI, 2026 · survey respondents</p>
         </Rise>
       </>
     ),
@@ -141,27 +146,64 @@ const slides: Slide[] = [
   {
     theme: "light",
     notes:
-      "We've already seen businesses chase AI staffing savings, then turn back to hiring human support after quality concerns. Klarna is the best-known example. Expected savings don't tell the whole story.",
+      "We've already seen what happens when the savings on paper don't match reality. Klarna froze hiring and leaned on an AI assistant for customer service. It said the assistant did the work of 700 agents. Then its CEO admitted the focus on cost had lowered quality, and Klarna started hiring people again. Expected savings don't tell the whole story.",
     body: (
       <>
         <Rise>
-          <p className={`${Sub} max-w-[30ch] text-muted`}>
-            Klarna paused hiring around its AI chatbot, then turned back to human support over quality concerns.
-          </p>
+          <p className={`${Sub} text-muted`}>What happened at Klarna</p>
+        </Rise>
+        <div className="mt-8 space-y-6">
+          {[
+            ["2023", "Froze hiring. Bet on AI for customer service."],
+            ["2024", "Said its AI assistant did the work of 700 agents."],
+            ["2025", "Quality slipped. Started hiring people again."],
+          ].map(([year, text], i) => (
+            <Rise key={year} className="grid grid-cols-[auto_1fr] items-baseline gap-8">
+              <span className={`num display text-[clamp(2rem,3.6vw,3.25rem)] ${i === 2 ? "text-ink" : Grey}`}>{year}</span>
+              <span className={`display text-[clamp(2rem,3.6vw,3.25rem)] ${i === 2 ? "text-ink" : Grey}`}>{text}</span>
+            </Rise>
+          ))}
+        </div>
+        <Rise>
+          <p className={`${H2} mt-12 text-ink`}>Expected savings don&apos;t tell the whole story.</p>
         </Rise>
         <Rise>
-          <p className={`${H} mt-8 max-w-[14ch] text-ink`}>Expected savings don&apos;t tell the whole story.</p>
+          <p className="mt-6 text-[1.5rem] text-muted">Source: Entrepreneur, &ldquo;Klarna CEO reverses course by hiring more humans, not AI&rdquo;</p>
+        </Rise>
+      </>
+    ),
+  },
+  {
+    theme: "light",
+    notes:
+      "Let's take the example of a fictional company: Tallwood Group. 9 people across 7 teams, paying for 19 AI tools. Rachel is their CFO.",
+    body: (
+      <>
+        <Rise>
+          <p className={`${Sub} text-muted`}>Let&apos;s take a fictional company.</p>
         </Rise>
         <Rise>
-          <p className="mt-14 text-[1.5rem] text-muted">Source: Entrepreneur, &ldquo;Klarna CEO reverses course by hiring more humans, not AI&rdquo;</p>
+          <p className={`${Mega} mt-4 text-ink`}>Tallwood Group</p>
         </Rise>
+        <div className="mt-12 flex flex-wrap gap-x-14 gap-y-6">
+          {[
+            ["9", "people"],
+            ["7", "teams"],
+            ["19", "paid AI tools"],
+          ].map(([n, label]) => (
+            <Rise key={label}>
+              <p className="num display text-[clamp(3rem,6vw,5.5rem)] text-ink">{n}</p>
+              <p className={`${Sub} text-muted`}>{label}</p>
+            </Rise>
+          ))}
+        </div>
       </>
     ),
   },
   {
     theme: "dark",
     notes:
-      "Take Tallwood Group, a fictional company. Last month it spent $11,815 on AI. The CFO knows that number because it's on the bill. What she doesn't know is who used it, and whether it was worth it.",
+      "Last month, Tallwood spent $11,815 on AI. Rachel knows that number because it's on the bill. What she doesn't know is who used it, and whether it was worth it.",
     body: (
       <>
         <Rise>
@@ -254,9 +296,36 @@ const slides: Slide[] = [
     ),
   },
   {
+    theme: "light",
+    notes:
+      "So where does the data come from? Three places. One: IT installs the Payback app on work laptops, the same way they install any company software. It notes which AI tool is open, and for how long. Two: the AI providers already report each person's usage and cost to the company's admin account. OpenAI, Anthropic and Microsoft all do this, and Payback reads those reports with a read-only key. Three: work tools like GitHub and the help desk show results, like code shipped and tickets closed.",
+    body: (
+      <>
+        <Rise>
+          <p className={`${H2} text-ink`}>Where the data comes from</p>
+        </Rise>
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {[
+            ["On work laptops", "IT installs the Payback app. It notes which AI tool is open, and for how long."],
+            ["From AI accounts", "OpenAI, Anthropic and Microsoft report each person's usage and cost to the company admin."],
+            ["From work tools", "GitHub and the help desk show results, like code shipped and tickets closed."],
+          ].map(([t, d], i) => (
+            <Rise key={t} className="rounded-[32px] bg-fill p-8">
+              <span className="num flex h-14 w-14 items-center justify-center rounded-full bg-ink text-[1.5rem] font-bold text-white">
+                {i + 1}
+              </span>
+              <p className="heading mt-6 text-[clamp(2rem,2.8vw,2.5rem)] text-ink">{t}</p>
+              <p className="mt-3 text-[1.625rem] leading-snug text-muted">{d}</p>
+            </Rise>
+          ))}
+        </div>
+      </>
+    ),
+  },
+  {
     theme: "dark",
     notes:
-      "The first question is always: are you reading what people type? No. On company-issued laptops, IT installs the Payback agent through their device management, Jamf on Mac or Intune on Windows, plus a browser extension pushed by policy. It reads the name of the app in front, using the operating system's standard foreground-app call. From the browser it reads only the domain of the active tab, like claude.ai, never the page. It counts active minutes and pauses when the laptop is idle. Once a day it sends a summary: person, tool, date, minutes, over TLS. What it can't do: it has no screen-recording or accessibility permission, so it can't see the screen or keystrokes. The extension injects no scripts, so it can't read pages. And there's no proxy and no root certificate, so traffic to the AI provider stays end-to-end encrypted. We couldn't read a prompt even if we wanted to.",
+      "The first question is always: are you reading what people type? No. Here's exactly how the laptop app works. On company-issued laptops, IT installs the Payback agent through their device management, Jamf on Mac or Intune on Windows, plus a browser extension pushed by policy. It reads the name of the app in front, using the operating system's standard foreground-app call. From the browser it reads only the domain of the active tab, like claude.ai, never the page. It counts active minutes and pauses when the laptop is idle. Once a day it sends a summary: person, tool, date, minutes, over TLS. What it can't do: it has no screen-recording or accessibility permission, so it can't see the screen or keystrokes. The extension injects no scripts, so it can't read pages. And there's no proxy and no root certificate, so traffic to the AI provider stays end-to-end encrypted. We couldn't read a prompt even if we wanted to.",
     body: (
       <>
         <Rise>
@@ -309,48 +378,41 @@ const slides: Slide[] = [
   {
     theme: "light",
     notes:
-      "Under the hood, there are four inputs. The laptop agent gives app, domain and minutes. The AI providers' admin APIs, Anthropic, OpenAI, Microsoft Graph and GitHub, give tokens, cost and last-active dates per seat or key. Those endpoints return counts and dollars; they have no field for prompt text. Work systems give results as counts: pull requests merged, tickets resolved. And the SSO directory maps everything to a person, team and role. Payback stores one row per person, tool and day, encrypted and hosted in Sydney. The AI analyst only ever receives those numbers. All the maths is code; the AI writes the words.",
+      "Here's exactly what Payback receives. One row per person, per tool, per day: Tom, Codex, 10 September, 5 hours 12 minutes, $87.40. That's it. What it never receives is what Tom typed. The AI that writes the summaries only ever sees rows like this one. Code does the maths; the AI writes the words.",
     body: (
       <>
         <Rise>
-          <p className={`${H3} text-ink`}>Under the hood</p>
+          <p className={`${H2} text-ink`}>What Payback actually sees</p>
         </Rise>
-        <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-[1.3fr_auto_1fr_auto_1fr]">
-          <div className="space-y-3">
+        <Rise className="mt-10 rounded-[32px] border-[3px] border-ink p-8">
+          <p className="text-[1.5rem] font-bold text-ink">✓ One row per person, per tool, per day</p>
+          <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-[1.7fr_1fr_1fr_1.3fr_1fr]">
             {[
-              ["Laptop agent", "App, domain, active minutes"],
-              ["Provider admin APIs", "Tokens, cost, last active"],
-              ["Work systems", "Pull requests, tickets resolved"],
-              ["SSO directory", "Person, team, role"],
-            ].map(([t, d]) => (
-              <Rise key={t} className="rounded-[22px] bg-fill px-6 py-3.5">
-                <p className="text-[1.625rem] font-bold leading-tight text-ink">{t}</p>
-                <p className="text-[1.5rem] leading-snug text-muted">{d}</p>
-              </Rise>
+              ["Person", "Tom Gallagher"],
+              ["Tool", "Codex"],
+              ["Day", "10 Sep"],
+              ["Active", "5 h 12 min"],
+              ["Cost", "$87.40"],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <p className="text-[1.5rem] text-muted">{k}</p>
+                <p className="num text-[clamp(1.75rem,2.6vw,2.5rem)] font-bold text-ink">{v}</p>
+              </div>
             ))}
           </div>
-          <Rise className="flex items-center justify-center text-[3rem] font-bold text-ink">
-            <span className="hidden lg:inline">→</span>
-            <span className="lg:hidden">↓</span>
-          </Rise>
-          <Rise className="flex flex-col justify-center rounded-[22px] border-[3px] border-ink p-6">
-            <p className="text-[1.625rem] font-bold text-ink">Payback stores</p>
-            <p className="mt-2 text-[1.5rem] leading-relaxed text-ink">person · tool · day · minutes · tokens · cost</p>
-            <p className="mt-3 text-[1.5rem] leading-snug text-muted">Encrypted. Hosted in Sydney.</p>
-          </Rise>
-          <Rise className="flex items-center justify-center text-[3rem] font-bold text-ink">
-            <span className="hidden lg:inline">→</span>
-            <span className="lg:hidden">↓</span>
-          </Rise>
-          <Rise className="flex flex-col justify-center rounded-[22px] bg-ink p-6">
-            <p className="text-[1.625rem] font-bold text-white">AI analyst</p>
-            <p className="mt-2 text-[1.5rem] leading-snug text-white">Gets only those numbers. Code does the maths, AI writes the words.</p>
-          </Rise>
-        </div>
+        </Rise>
+        <Rise className="mt-5 rounded-[32px] bg-fill p-8">
+          <p className="text-[1.5rem] font-bold text-muted">✕ Never collected</p>
+          <p className={`mt-3 text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold ${Grey} line-through decoration-[3px]`}>
+            &ldquo;Refactor the payments service so refunds…&rdquo;
+          </p>
+        </Rise>
+        <Rise>
+          <p className={`${Sub} mt-8 text-ink`}>The AI analyst only sees rows like this. Code does the maths.</p>
+        </Rise>
       </>
     ),
   },
-
   /* ===== 03 Build (~1.5–2 minutes) ===== */
   {
     theme: "dark",
