@@ -15,7 +15,8 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
       {/* Pinned while scrolling */}
       <div className="material sticky top-20 z-20 -mx-5 flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 md:-mx-10 md:px-10 lg:top-0">
         <div>
-          <p className="text-[1.125rem] text-muted">
+          <p className="mb-2 inline-flex items-center gap-2.5 rounded-full border border-line bg-fill px-4 py-1.5 text-[1.125rem] font-semibold text-ink">
+            <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
             {company.name} · {company.month}
           </p>
           <h1 className="heading text-[2rem] text-ink md:text-[2.5rem]">{team ? `People in ${team.name}` : "People"}</h1>
