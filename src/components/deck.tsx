@@ -166,36 +166,6 @@ const slides: Slide[] = [
   {
     theme: "light",
     notes:
-      "We've already seen what happens when the savings on paper don't match reality. Klarna froze hiring and leaned on an AI assistant for customer service. It said the assistant did the work of 700 agents. Then its CEO admitted the focus on cost had lowered quality, and Klarna started hiring people again. Expected savings don't tell the whole story.",
-    body: (
-      <>
-        <Rise>
-          <p className={`${Sub} text-muted`}>What happened at Klarna</p>
-        </Rise>
-        <div className="mt-8 space-y-6">
-          {[
-            ["2023", "Froze hiring. Bet on AI for customer service."],
-            ["2024", "Said its AI assistant did the work of 700 agents."],
-            ["2025", "Quality slipped. Started hiring people again."],
-          ].map(([year, text], i) => (
-            <Rise key={year} className="grid grid-cols-[auto_1fr] items-baseline gap-8">
-              <span className={`num display text-[clamp(2rem,3.6vw,3.25rem)] ${i === 2 ? "text-ink" : Grey}`}>{year}</span>
-              <span className={`display text-[clamp(2rem,3.6vw,3.25rem)] ${i === 2 ? "text-ink" : Grey}`}>{text}</span>
-            </Rise>
-          ))}
-        </div>
-        <Rise>
-          <p className={`${H2} mt-12 text-ink`}>Expected savings don&apos;t tell the whole story.</p>
-        </Rise>
-        <Rise>
-          <p className="mt-6 text-[1.5rem] text-muted">Source: Entrepreneur, &ldquo;Klarna CEO reverses course by hiring more humans, not AI&rdquo;</p>
-        </Rise>
-      </>
-    ),
-  },
-  {
-    theme: "light",
-    notes:
       "Let's take the example of a fictional company: Tallwood Group. 9 people across 7 teams, paying for 19 AI tools. Rachel is their CFO.",
     body: (
       <>
