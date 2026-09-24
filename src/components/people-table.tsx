@@ -36,11 +36,14 @@ export default function PeopleTable({ members }: { members: Person[] }) {
                   {p.tools.map((t) => (
                     <span
                       key={t.name}
+                      title={t.activeDays === 0 ? `Not used this month. Last opened ${t.lastUsed}.` : `Used ${t.activeDays} days this month`}
                       className={`whitespace-nowrap rounded-full border px-3 py-1 text-[1.125rem] font-medium ${
                         t.activeDays === 0 ? "border-warn/40 bg-[#fff4ed] text-warn" : "border-line bg-fill text-ink"
                       }`}
                     >
+                      {t.activeDays === 0 && "⚠ "}
                       {t.name.replace(/ \(.+\)/, "")}
+                      {t.activeDays === 0 && " · not used"}
                     </span>
                   ))}
                 </span>

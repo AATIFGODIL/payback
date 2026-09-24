@@ -33,7 +33,7 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
         <Kpi label="Could be saved" value={money(s.saving)} sub={`a month · ${s.suggestions} suggestions`} dark />
       </div>
 
-      <Card title="Everyone" note="Most to save first" className="mt-5">
+      <Card title="Everyone" note="Most to save first · orange = tool not used this month" className="mt-5">
         <PeopleTable members={members} />
       </Card>
     </div>
