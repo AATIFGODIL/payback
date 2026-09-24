@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig, animate, motion, type Variants } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, type Variants } from "motion/react";
 
 /* ---------- Motion ---------- */
 
@@ -29,8 +29,28 @@ function Rise({ children, className = "" }: { children: React.ReactNode; classNa
 function CountUp({ to, prefix = "", suffix = "", delay = 0.4 }: { to: number; prefix?: string; suffix?: string; delay?: number }) {
   const [n, setN] = useState(0);
   useEffect(() => {
-    const controls = animate(0, to, { duration: 1.3, delay, ease, onUpdate: (v) => setN(Math.round(v)) });
-    return () => controls.stop();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(to);
+      return;
+    }
+    const duration = 1300;
+    let raf = 0;
+    const begin = setTimeout(() => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / duration, 1);
+        setN(Math.round(to * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, delay * 1000);
+    // Always land on the real number, even if the browser skips frames.
+    const land = setTimeout(() => setN(to), delay * 1000 + duration + 150);
+    return () => {
+      clearTimeout(begin);
+      clearTimeout(land);
+      cancelAnimationFrame(raf);
+    };
   }, [to, delay]);
   return (
     <span className="num">
@@ -128,13 +148,13 @@ const slides: Slide[] = [
             <p className="display text-[clamp(5rem,11vw,9.5rem)] text-ink">
               <CountUp to={60} suffix="%" delay={0.6} />
             </p>
-            <p className={`${Sub} mt-3 max-w-[16ch] text-ink`}>plan to spend more on AI</p>
+            <p className={`${Sub} mt-3 text-ink`}>plan to spend more on AI</p>
           </Rise>
           <Rise className={`border-t-[3px] border-[#c7c7cc] pt-6`}>
             <p className={`display text-[clamp(5rem,11vw,9.5rem)] ${Grey}`}>
               <CountUp to={37} suffix="%" delay={0.9} />
             </p>
-            <p className={`${Sub} mt-3 max-w-[18ch] text-ink`}>see it in company-wide profit</p>
+            <p className={`${Sub} mt-3 text-ink`}>see it in company-wide profit</p>
           </Rise>
         </div>
         <Rise>
