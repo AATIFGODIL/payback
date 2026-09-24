@@ -409,7 +409,7 @@ const slides: Slide[] = [
   {
     theme: "dark",
     notes:
-      "DEMO. 1) Dashboard: Tallwood spent $11,815 this month; $4,403 a month could be saved (the black card). Scroll: monthly trend, spend by team and tool, 4 of 19 paid tools unused. " +
+      "DEMO. 1) Dashboard: Tallwood spent $11,815 this month; $4,403 a month could be saved (the black card). Point at Against plan: +$1,315. Scroll: Planned vs actual, spend passed the plan in June and the gap keeps growing. Spend by team against plan: Engineering and Support are over. 4 of 19 paid tools unused. " +
       "2) Ask Payback: click 'Where can we save the most?'. The AI answers with names and amounts from the tracking data. " +
       "3) Click Marcus Webb: his tools, the 5 summary points (usage, cost, results, right tools, waste), and 2 suggestions worth $2,020 a month. " +
       "4) Click 'Email Marcus these suggestions': the AI-drafted email, editable. Click Send. " +
