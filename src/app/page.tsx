@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
+import AskPayback from "@/components/ask";
 import { BarList, Card, ColumnChart, Kpi, SeatBlocks } from "@/components/charts";
 import { TeamSelect } from "@/components/sidebar";
 import { company, money, monthlyCost, monthlySaving, peopleInTeam, stats, teams, toolLabel } from "@/lib/data";
@@ -62,6 +63,9 @@ export default async function Overview({ searchParams }: PageProps<"/">) {
         />
         <Kpi label="Suggestions" value={String(s.suggestions)} sub={`ready for ${members.length} ${members.length === 1 ? "person" : "people"}`} />
       </div>
+
+      {/* Ask */}
+      <AskPayback team={team?.slug} />
 
       {/* Trend */}
       <Card title="Monthly AI spend" note="Last 6 months" className="mt-5">
