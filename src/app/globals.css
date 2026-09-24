@@ -2,21 +2,21 @@
 
 /* Black and white. Nothing under 18px. */
 :root {
-  /* Dark mode. White on black. Nothing under 18px. */
-  --bg: #000000;
-  --card: #111113;
-  --fill: #1c1c1e;
-  --hover: #2c2c2e;
-  --track: #2c2c2e;
-  --bar-dim: #48484a;
-  --dim: #7c7c82;
-  --ink: #ffffff;
-  --on-ink: #000000;
-  --text: #f5f5f7;
-  --muted: #b0b0b6; /* ~10:1 on black */
-  --line: #2c2c2e;
+  /* Light mode. Black on white. Nothing under 18px. */
+  --bg: #ffffff;
+  --card: #ffffff;
+  --fill: #f5f5f7;
+  --hover: #e8e8ec;
+  --track: #ececef;
+  --bar-dim: #c7c7cc;
+  --dim: #8e8e93;
+  --ink: #000000;
+  --on-ink: #ffffff;
+  --text: #111111;
+  --muted: #3a3a3c; /* ~11:1 on white */
+  --line: #e2e2e5;
   --radius: 28px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -105,13 +105,13 @@ body {
 }
 
 .material {
-  background: rgba(0, 0, 0, 0.86);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #1c1c1e 0%, #2c2c2e 50%, #1c1c1e 100%);
+  background: linear-gradient(90deg, #ececef 0%, #f6f6f8 50%, #ececef 100%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
   border-radius: 12px;
@@ -126,7 +126,7 @@ body {
   .pressable, .btn { transition: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .material { background: #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .material { background: #fff; backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
 /* Chart bars grow in once, from their base */

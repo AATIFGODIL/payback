@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BarList, Card, ColumnChart, Kpi, SeatBlocks } from "@/components/charts";
-import { TeamLinks } from "@/components/sidebar";
+import { TeamSelect } from "@/components/sidebar";
 import { company, money, monthlyCost, monthlySaving, peopleInTeam, stats, teams, toolLabel } from "@/lib/data";
 
 export default async function Overview({ searchParams }: PageProps<"/">) {
@@ -32,25 +32,20 @@ export default async function Overview({ searchParams }: PageProps<"/">) {
   return (
     <div className="mx-auto max-w-[1320px] px-5 pb-24 pt-10 md:px-10 md:pt-12">
       {/* Title */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-[1.25rem] text-muted">{team ? "Team" : company.name}</p>
+          <p className="text-[1.25rem] text-muted">
+            {company.name} · {company.month}
+          </p>
           <h1 className="display text-[2.75rem] text-ink md:text-[3.5rem]">{team ? team.name : "AI spend"}</h1>
         </div>
-        <p className="text-[1.25rem] text-muted">
-          {company.month} · {members.length} {members.length === 1 ? "person" : "people"}
-        </p>
-      </div>
-      <p className="mt-3 max-w-[860px] text-[1.25rem] text-muted">
-        Tracked on company devices and AI accounts. Usage and cost only, never prompts or content.
-      </p>
-
-      {/* Team filter (the sidebar has it on large screens) */}
-      <div className="mt-8 lg:hidden">
         <Suspense>
-          <TeamLinks variant="chips" />
+          <TeamSelect />
         </Suspense>
       </div>
+      <p className="mt-3 max-w-[860px] text-[1.25rem] text-muted">
+        {members.length} {members.length === 1 ? "person" : "people"}. Tracked on company devices and AI accounts. Usage and cost only, never prompts or content.
+      </p>
 
       {/* KPIs */}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
@@ -114,7 +109,7 @@ export default async function Overview({ searchParams }: PageProps<"/">) {
       </div>
 
       {/* People */}
-      <Card title="People" note="Most to save first" className="mt-5">
+      <Card id="people" title="People" note="Most to save first" className="mt-5 scroll-mt-8">
         <div className="hidden grid-cols-[2.2fr_1.3fr_1fr_1.3fr] gap-6 border-b-2 border-ink pb-3 text-[1.125rem] font-semibold text-muted md:grid">
           <span>Person</span>
           <span>Team</span>

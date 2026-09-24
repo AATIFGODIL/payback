@@ -7,14 +7,16 @@ export function Card({
   note,
   children,
   className = "",
+  id,
 }: {
+  id?: string;
   title: string;
   note?: string;
   children: React.ReactNode;
   className?: string;
 }) {
   return (
-    <section className={`rounded-[24px] border border-line bg-card p-7 md:p-8 ${className}`}>
+    <section id={id} className={`rounded-[24px] border border-line bg-card p-7 md:p-8 ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="heading text-[1.5rem] text-ink">{title}</h2>
         {note && <p className="text-[1.125rem] text-muted">{note}</p>}
