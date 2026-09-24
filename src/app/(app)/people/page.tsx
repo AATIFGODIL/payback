@@ -12,7 +12,7 @@ export default async function PeoplePage({ searchParams }: PageProps<"/people">)
   return (
     <div className="mx-auto max-w-[1320px] px-5 pb-24 md:px-10">
       {/* Only the team filter stays pinned while scrolling */}
-      <div className="sticky top-24 z-20 flex justify-end pt-6 lg:top-5 lg:h-0 lg:pt-0">
+      <div className="sticky top-24 z-20 flex items-start justify-end pt-6 lg:top-5 lg:h-0 lg:pt-0">
         <div className="material rounded-full border border-line py-1.5 pl-5 pr-1.5 shadow-[0_8px_28px_rgba(0,0,0,0.10)] lg:mt-9">
           <Suspense>
             <TeamSelect />
