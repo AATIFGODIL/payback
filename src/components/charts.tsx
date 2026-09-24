@@ -55,27 +55,18 @@ export function BarList({
   format,
   color = "bg-accent",
 }: {
-  items: { label: string; value: number; href?: string; sub?: string; target?: number }[];
+  items: { label: string; value: number; href?: string; sub?: string }[];
   format: (n: number) => string;
   color?: string;
 }) {
-  const max = Math.max(...items.map((i) => Math.max(i.value, i.target ?? 0)), 1);
+  const max = Math.max(...items.map((i) => i.value), 1);
   return (
     <ul className="space-y-5">
       {items.map((item, i) => {
         const label = (
           <span className="min-w-0">
             <span className="block truncate text-[1.25rem] text-ink">{item.label}</span>
-            {item.sub && (
-              <span
-                className={`block text-[1.125rem] ${
-                  item.target !== undefined && item.value > item.target ? "font-semibold text-warn" : "text-muted"
-                }`}
-              >
-                {item.target !== undefined && item.value > item.target ? "⚠ " : ""}
-                {item.sub}
-              </span>
-            )}
+            {item.sub && <span className="block text-[1.125rem] text-muted">{item.sub}</span>}
           </span>
         );
         return (
@@ -90,20 +81,11 @@ export function BarList({
               )}
               <span className="num shrink-0 text-[1.25rem] font-semibold text-ink">{format(item.value)}</span>
             </div>
-            <div className="relative mt-2">
-              <div className="h-3.5 overflow-hidden rounded-full bg-track">
-                <div
-                  className={`bar h-full rounded-full ${item.target !== undefined && item.value > item.target ? "bg-warn" : color}`}
-                  style={{ width: `${Math.max((item.value / max) * 100, 1.5)}%`, animationDelay: `${i * 60}ms` }}
-                />
-              </div>
-              {item.target !== undefined && (
-                <span
-                  aria-hidden
-                  className="absolute -top-1.5 h-[26px] w-[3px] -translate-x-1/2 rounded-full bg-ink"
-                  style={{ left: `${(item.target / max) * 100}%` }}
-                />
-              )}
+            <div className="mt-2 h-3.5 overflow-hidden rounded-full bg-track">
+              <div
+                className={`bar h-full rounded-full ${color}`}
+                style={{ width: `${Math.max((item.value / max) * 100, 1.5)}%`, animationDelay: `${i * 60}ms` }}
+              />
             </div>
           </li>
         );
@@ -112,59 +94,25 @@ export function BarList({
   );
 }
 
-export function ColumnChart({ data }: { data: { month: string; spend: number; plan?: number }[] }) {
-  const max = Math.max(...data.map((d) => Math.max(d.spend, d.plan ?? 0)), 1);
-  const H = 200;
+export function ColumnChart({ data }: { data: { month: string; spend: number }[] }) {
+  const max = Math.max(...data.map((d) => d.spend), 1);
   return (
-    <div className="flex items-end gap-3 md:gap-6">
+    <div className="flex h-[280px] items-stretch gap-3 md:gap-6">
       {data.map((d, i) => {
         const last = i === data.length - 1;
-        const h = (d.spend / max) * H;
-        const ph = d.plan !== undefined ? (d.plan / max) * H : undefined;
-        const over = d.plan !== undefined && d.spend > d.plan;
         return (
-          <div key={d.month} className="flex flex-1 flex-col items-center gap-2">
-            <div className="relative flex h-[250px] w-full max-w-[96px] items-end justify-center">
-              <span
-                className={`num absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[1.125rem] ${
-                  last ? "font-bold text-ink" : "font-semibold text-muted"
-                }`}
-                style={{ bottom: Math.max(h, ph ?? 0) + 10 }}
-              >
-                {shortMoney(d.spend)}
-              </span>
-              <div
-                className={`bar-v w-full rounded-t-[14px] ${over ? "bg-warn" : "bg-accent"} ${last ? "" : "opacity-45"}`}
-                style={{ height: `${h}px`, animationDelay: `${i * 60}ms` }}
-              />
-              {ph !== undefined && (
-                <span
-                  aria-hidden
-                  className="absolute -inset-x-1.5 border-t-[3px] border-dashed border-ink"
-                  style={{ bottom: `${ph}px` }}
-                />
-              )}
-            </div>
+          <div key={d.month} className="flex flex-1 flex-col items-center justify-end gap-2">
+            <span className={`num text-[1.125rem] ${last ? "font-bold text-accent" : "font-semibold text-muted"}`}>
+              {shortMoney(d.spend)}
+            </span>
+            <div
+              className={`bar-v w-full max-w-[96px] rounded-t-[14px] ${last ? "bg-accent" : "bg-bar-dim"}`}
+              style={{ height: `${(d.spend / max) * 190}px`, animationDelay: `${i * 60}ms` }}
+            />
             <span className={`text-[1.125rem] ${last ? "font-semibold text-ink" : "text-muted"}`}>{d.month}</span>
           </div>
         );
       })}
-    </div>
-  );
-}
-
-export function PlanLegend() {
-  return (
-    <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[1.125rem] text-muted">
-      <span className="flex items-center gap-2.5">
-        <span className="h-4 w-4 rounded-[5px] bg-accent" /> Within plan
-      </span>
-      <span className="flex items-center gap-2.5">
-        <span className="h-4 w-4 rounded-[5px] bg-warn" /> Over plan
-      </span>
-      <span className="flex items-center gap-2.5">
-        <span className="w-7 border-t-[3px] border-dashed border-ink" /> Planned
-      </span>
     </div>
   );
 }

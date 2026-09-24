@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import AskPayback from "@/components/ask";
 import Image from "next/image";
-import { BarList, Card, ColumnChart, Kpi, PlanLegend } from "@/components/charts";
+import { BarList, Card, ColumnChart, Kpi } from "@/components/charts";
 import { TeamSelect } from "@/components/sidebar";
 import { company, money, monthlyCost, monthlySaving, peopleInTeam, stats, teams, toolLabel } from "@/lib/data";
 
@@ -25,12 +25,8 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
         .sort((a, b) => b.value - a.value)
     : teams.map((t) => ({
         label: t.name,
-        sub:
-          t.spend > t.budget
-            ? `${money(t.spend - t.budget)} over its ${money(t.budget)} plan`
-            : `${money(t.budget - t.spend)} under its ${money(t.budget)} plan`,
+        sub: `${t.count} ${t.count === 1 ? "person" : "people"}`,
         value: t.spend,
-        target: t.budget,
         href: `/?team=${t.slug}`,
       }));
 
@@ -69,38 +65,20 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
           value={`${s.unusedCount} of ${s.toolCount}`}
           sub={s.unusedCount ? `${money(s.unusedCost)} a month on idle seats` : "Every paid tool is in use"}
         />
-        <Kpi
-          label="Against plan"
-          value={`${s.overPlan > 0 ? "+" : "−"}${money(Math.abs(s.overPlan))}`}
-          sub={
-            s.plan
-              ? `${s.overPlan > 0 ? "over" : "under"} the ${money(s.plan)} plan · ${Math.round((Math.abs(s.overPlan) / s.plan) * 100)}%`
-              : "No plan set"
-          }
-        />
+        <Kpi label="Suggestions" value={String(s.suggestions)} sub={`ready for ${members.length} ${members.length === 1 ? "person" : "people"}`} />
       </div>
 
       {/* Ask */}
       <AskPayback team={team?.slug} />
 
       {/* Trend */}
-      <Card title="Planned vs actual spend" note="Last 6 months" className="mt-5">
-        <p className="-mt-2 mb-6 text-[1.25rem] text-ink">
-          September: <span className="num font-semibold">{money(s.spend)}</span> against a plan of{" "}
-          <span className="num font-semibold">{money(s.plan)}</span>
-          {s.overPlan > 0 ? (
-            <span className="num font-semibold text-warn"> · ⚠ {money(s.overPlan)} over</span>
-          ) : (
-            <span className="num font-semibold text-save"> · ✓ {money(-s.overPlan)} under</span>
-          )}
-        </p>
+      <Card title="Monthly AI spend" note="Last 6 months" className="mt-5">
         <ColumnChart data={s.trend} />
-        <PlanLegend />
       </Card>
 
       {/* Breakdowns */}
       <div className="mt-5 grid gap-5 xl:grid-cols-2">
-        <Card title={team ? "Spend by person" : "Spend by team, against plan"} note={team ? "This month" : "Black line = plan"}>
+        <Card title={team ? "Spend by person" : "Spend by team"} note="This month">
           <BarList items={spendBreakdown} format={money} />
         </Card>
         <Card title="Spend by tool" note="This month">

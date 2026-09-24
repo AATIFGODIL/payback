@@ -457,27 +457,10 @@ export const money = (n: number) => `$${n.toLocaleString("en-AU")}`;
 
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
-// Monthly AI budget each team planned for September (example data). Adds up to $10,500.
-export const teamBudgets: Record<string, number> = {
-  Engineering: 6000,
-  "Customer support": 3200,
-  Marketing: 700,
-  Product: 150,
-  Finance: 150,
-  Sales: 150,
-  "People and culture": 150,
-};
-
 export const teams = Array.from(new Set(people.map((p) => p.team)))
   .map((name) => {
     const members = people.filter((p) => p.team === name);
-    return {
-      name,
-      slug: slug(name),
-      count: members.length,
-      spend: members.reduce((s, p) => s + monthlyCost(p), 0),
-      budget: teamBudgets[name] ?? 0,
-    };
+    return { name, slug: slug(name), count: members.length, spend: members.reduce((s, p) => s + monthlyCost(p), 0) };
   })
   .sort((a, b) => b.spend - a.spend);
 
@@ -491,8 +474,6 @@ export const toolLabel = (name: string) => name.replace(/ \(.+\)/, "");
 // Example trend: each month's spend as a share of September's.
 export const trendMonths = ["Apr", "May", "Jun", "Jul", "Aug", "Sep"];
 const trendShare = [0.58, 0.66, 0.73, 0.8, 0.88, 1];
-// Example plan: each month's budget as a share of September's.
-const planShare = [7200, 7900, 8500, 9100, 9800, 10500].map((v) => v / 10500);
 
 export function stats(members: Person[]) {
   const spend = members.reduce((s, p) => s + monthlyCost(p), 0);
@@ -500,12 +481,7 @@ export function stats(members: Person[]) {
   const suggestions = members.reduce((s, p) => s + p.opportunities.length, 0);
   const allTools = members.flatMap((p) => p.tools);
   const unused = allTools.filter((t) => t.activeDays === 0);
-  const plan = Array.from(new Set(members.map((p) => p.team))).reduce((sum, t) => sum + (teamBudgets[t] ?? 0), 0);
-  const trend = trendShare.map((share, i) => ({
-    month: trendMonths[i],
-    spend: Math.round(spend * share),
-    plan: Math.round(plan * planShare[i]),
-  }));
+  const trend = trendShare.map((share, i) => ({ month: trendMonths[i], spend: Math.round(spend * share) }));
   const lastMonth = trend[trend.length - 2].spend;
 
   const byTool = new Map<string, number>();
@@ -513,8 +489,6 @@ export function stats(members: Person[]) {
 
   return {
     spend,
-    plan,
-    overPlan: spend - plan,
     saving,
     suggestions,
     toolCount: allTools.length,
