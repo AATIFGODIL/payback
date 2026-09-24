@@ -54,8 +54,8 @@ export default function Profile({ person }: { person: Person }) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto max-w-[1240px] px-5 pb-48 pt-10 md:px-10 md:pt-12">
-        <Link href="/" className="pressable inline-flex min-h-12 items-center text-[1.25rem] font-semibold text-ink">
-          ← Overview
+        <Link href="/people" className="pressable inline-flex min-h-12 items-center text-[1.25rem] font-semibold text-ink">
+          ← People
         </Link>
 
         {/* Header */}

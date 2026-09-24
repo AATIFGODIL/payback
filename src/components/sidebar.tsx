@@ -8,6 +8,7 @@ const total = people.reduce((s, p) => s + p.tools.reduce((t, x) => t + x.monthly
 
 export function TeamSelect() {
   const router = useRouter();
+  const pathname = usePathname();
   const params = useSearchParams();
   const current = params.get("team") ?? "";
 
@@ -17,7 +18,7 @@ export function TeamSelect() {
       <span className="relative">
         <select
           value={current}
-          onChange={(e) => router.push(e.target.value ? `/?team=${e.target.value}` : "/", { scroll: false })}
+          onChange={(e) => router.push(e.target.value ? `${pathname}?team=${e.target.value}` : pathname, { scroll: false })}
           className="pressable min-h-14 cursor-pointer appearance-none rounded-full border-2 border-ink bg-card py-3 pl-6 pr-14 text-[1.25rem] font-semibold text-ink"
         >
           <option value="">All teams · {money(total)}</option>
@@ -43,7 +44,7 @@ export default function Sidebar() {
   const pathname = usePathname();
   const nav = [
     { label: "Overview", href: "/", active: pathname === "/" },
-    { label: "People", href: "/#people", active: pathname.startsWith("/people") },
+    { label: "People", href: "/people", active: pathname.startsWith("/people") },
   ];
 
   return (

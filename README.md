@@ -18,5 +18,7 @@ Open http://localhost:3000.
 
 - `src/lib/data.ts`: example tracking data for 9 people. Every number and saving is worked out in code.
 - `src/app/api/analyze/route.ts`: sends one person's tracking data to Claude, which writes the 5 summary points (usage, cost, results, right tools, waste), the suggestions and the email. Falls back to the example text if there's no key.
-- `src/app/page.tsx`: the dashboard, with charts and a team filter.
-- `src/app/people/[id]`: a person's profile and the email preview.
+- `src/app/(app)/page.tsx`: the dashboard, with charts, Ask Payback and a team filter.
+- `src/app/(app)/people/page.tsx`: everyone, with their tools, spend and suggestions.
+- `src/app/(app)/people/[id]`: a person's profile and the email preview.
+- `src/app/pitch`: the pitch deck (arrow keys, F for full screen, N for notes).
