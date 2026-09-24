@@ -1,18 +1,23 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import AskPayback from "@/components/ask";
-import { BarList, Card, ColumnChart, Kpi, SeatBlocks } from "@/components/charts";
+import Image from "next/image";
+import { BarList, Card, ColumnChart, Kpi } from "@/components/charts";
 import { TeamSelect } from "@/components/sidebar";
 import { company, money, monthlyCost, monthlySaving, peopleInTeam, stats, teams, toolLabel } from "@/lib/data";
 
-export default async function Overview({ searchParams }: PageProps<"/">) {
+export default async function Dashboard({ searchParams }: PageProps<"/">) {
   const { team: teamParam } = await searchParams;
   const { team, members } = peopleInTeam(typeof teamParam === "string" ? teamParam : undefined);
   const s = stats(members);
   const sorted = [...members].sort((a, b) => monthlySaving(b) - monthlySaving(a));
-  const unusedTools = members.flatMap((p) =>
-    p.tools.filter((t) => t.activeDays === 0).map((t) => ({ tool: toolLabel(t.name), person: p.firstName })),
-  );
+  const unusedTools = members
+    .flatMap((p) =>
+      p.tools
+        .filter((t) => t.activeDays === 0)
+        .map((t) => ({ tool: toolLabel(t.name), person: p, lastUsed: t.lastUsed, cost: t.monthlyCost })),
+    )
+    .sort((a, b) => b.cost - a.cost);
 
   const spendBreakdown = team
     ? members
@@ -82,24 +87,53 @@ export default async function Overview({ searchParams }: PageProps<"/">) {
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-2">
-        <Card title="Paid tools in use" note={`${s.toolCount - s.unusedCount} of ${s.toolCount} used this month`}>
-          <SeatBlocks used={s.toolCount - s.unusedCount} total={s.toolCount} />
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[1.125rem] text-muted">
+        <Card title="Paid tools in use" note="This month">
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <p className="num display text-[3rem] text-ink">
+              {s.toolCount - s.unusedCount} <span className="text-muted">of {s.toolCount}</span>
+            </p>
+            <p className="text-[1.25rem] text-muted">paid tools were used</p>
+          </div>
+
+          {/* One bar: used in blue, unused in orange */}
+          <div className="mt-5 flex h-5 gap-1 overflow-hidden rounded-full" aria-hidden>
+            <div className="bar rounded-l-full bg-accent" style={{ flexGrow: s.toolCount - s.unusedCount }} />
+            {s.unusedCount > 0 && <div className="bar rounded-r-full bg-warn" style={{ flexGrow: s.unusedCount, animationDelay: "200ms" }} />}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-[1.125rem] text-muted">
             <span className="flex items-center gap-2.5">
-              <span className="h-5 w-5 rounded-[6px] bg-accent" /> Used
+              <span className="h-4 w-4 rounded-full bg-accent" /> Used
             </span>
             <span className="flex items-center gap-2.5">
-              <span className="h-5 w-5 rounded-[6px] border-[3px] border-dashed border-warn" /> Not used this month
+              <span className="h-4 w-4 rounded-full bg-warn" /> Not used · {money(s.unusedCost)} a month
             </span>
           </div>
-          {unusedTools.length > 0 && (
-            <ul className="mt-6 space-y-2 border-t border-line pt-5">
+
+          {unusedTools.length > 0 ? (
+            <ul className="mt-6 border-t border-line">
               {unusedTools.map((u) => (
-                <li key={u.tool + u.person} className="text-[1.25rem] text-ink">
-                  <span className="text-warn">⚠</span> {u.tool} <span className="text-muted">· {u.person}</span>
+                <li key={u.tool + u.person.id} className="border-b border-line last:border-b-0">
+                  <Link
+                    href={`/people/${u.person.id}`}
+                    className="pressable -mx-2 flex items-center gap-4 rounded-2xl px-2 py-4 hover:bg-fill"
+                  >
+                    <Image src={u.person.avatar} alt="" width={48} height={48} unoptimized className="h-12 w-12 shrink-0 rounded-full bg-fill" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[1.25rem] font-semibold text-ink">{u.tool}</span>
+                      <span className="block text-[1.125rem] text-warn">
+                        ⚠ {u.person.name} · last opened {u.lastUsed}
+                      </span>
+                    </span>
+                    <span className="num shrink-0 text-right">
+                      <span className="block text-[1.25rem] font-bold text-ink">{money(u.cost)}</span>
+                      <span className="block text-[1.125rem] text-muted">a month</span>
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>
+          ) : (
+            <p className="mt-6 text-[1.375rem] font-semibold text-ink">✓ Every paid tool is in use.</p>
           )}
         </Card>
         <Card title="Where the savings are" note="A month">

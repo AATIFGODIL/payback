@@ -74,7 +74,7 @@ const Grey = "text-[#8e8e93]";
 function Section({ n, name, dark = false }: { n: string; name: string; dark?: boolean }) {
   return (
     <Rise>
-      <p className={`${Label} ${dark ? "text-white/70" : "text-muted"}`}>
+      <p className={`${Label} ${dark ? "text-[#4da3ff]" : "text-accent"}`}>
         {n} · {name}
       </p>
     </Rise>
@@ -144,14 +144,14 @@ const slides: Slide[] = [
           </p>
         </Rise>
         <div className="mt-12 grid gap-10 md:grid-cols-2">
-          <Rise className="border-t-[3px] border-ink pt-6">
-            <p className="display text-[clamp(5rem,11vw,9.5rem)] text-ink">
+          <Rise className="border-t-[3px] border-accent pt-6">
+            <p className="display text-[clamp(5rem,11vw,9.5rem)] text-accent">
               <CountUp to={60} suffix="%" delay={0.6} />
             </p>
             <p className={`${Sub} mt-3 text-ink`}>plan to spend more on AI</p>
           </Rise>
-          <Rise className={`border-t-[3px] border-[#c7c7cc] pt-6`}>
-            <p className={`display text-[clamp(5rem,11vw,9.5rem)] ${Grey}`}>
+          <Rise className="border-t-[3px] border-warn pt-6">
+            <p className="display text-[clamp(5rem,11vw,9.5rem)] text-warn">
               <CountUp to={37} suffix="%" delay={0.9} />
             </p>
             <p className={`${Sub} mt-3 text-ink`}>see it in company-wide profit</p>
@@ -247,7 +247,9 @@ const slides: Slide[] = [
           <p className={`${Sub} mt-10 text-white/70`}>Meet</p>
         </Rise>
         <Rise>
-          <p className="display text-[clamp(5rem,15vw,13rem)] text-white">Payback.</p>
+          <p className="display text-[clamp(5rem,15vw,13rem)] text-white">
+            Payback<span className="text-[#4da3ff]">.</span>
+          </p>
         </Rise>
         <Rise>
           <p className={`${Sub} mt-4 text-white`}>Every AI dollar, accounted for.</p>
@@ -274,7 +276,7 @@ const slides: Slide[] = [
             ["Email", "The CFO reviews, then sends in one click."],
           ].map(([t, d], i) => (
             <Rise key={t} className="rounded-[32px] bg-fill p-7">
-              <span className="num flex h-14 w-14 items-center justify-center rounded-full bg-ink text-[1.5rem] font-bold text-white">
+              <span className="num flex h-14 w-14 items-center justify-center rounded-full bg-accent text-[1.5rem] font-bold text-white">
                 {i + 1}
               </span>
               <p className="heading mt-5 text-[2.25rem] text-ink">{t}</p>
@@ -301,7 +303,7 @@ const slides: Slide[] = [
             ["From work tools", "GitHub and the help desk show results, like code shipped and tickets closed."],
           ].map(([t, d], i) => (
             <Rise key={t} className="rounded-[32px] bg-fill p-8">
-              <span className="num flex h-14 w-14 items-center justify-center rounded-full bg-ink text-[1.5rem] font-bold text-white">
+              <span className="num flex h-14 w-14 items-center justify-center rounded-full bg-accent text-[1.5rem] font-bold text-white">
                 {i + 1}
               </span>
               <p className="heading mt-6 text-[clamp(2rem,2.8vw,2.5rem)] text-ink">{t}</p>
@@ -339,7 +341,7 @@ const slides: Slide[] = [
                 "One daily summary, sent over TLS",
               ].map((t) => (
                 <li key={t} className="flex gap-4">
-                  <span aria-hidden>✓</span>
+                  <span aria-hidden className="text-[#30d158]">✓</span>
                   {t}
                 </li>
               ))}
@@ -355,7 +357,7 @@ const slides: Slide[] = [
                 "Intercept traffic: no proxy, no root certificate",
               ].map((t) => (
                 <li key={t} className="flex gap-4">
-                  <span aria-hidden>✕</span>
+                  <span aria-hidden className="text-[#ff9f0a]">✕</span>
                   {t}
                 </li>
               ))}
@@ -374,8 +376,8 @@ const slides: Slide[] = [
         <Rise>
           <p className={`${H2} text-ink`}>What Payback actually sees</p>
         </Rise>
-        <Rise className="mt-10 rounded-[32px] border-[3px] border-ink p-8">
-          <p className="text-[1.5rem] font-bold text-ink">✓ One row per person, per tool, per day</p>
+        <Rise className="mt-10 rounded-[32px] border-[3px] border-save p-8">
+          <p className="text-[1.5rem] font-bold text-save">✓ One row per person, per tool, per day</p>
           <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-[1.7fr_1fr_1fr_1.3fr_1fr]">
             {[
               ["Person", "Tom Gallagher"],
@@ -392,7 +394,7 @@ const slides: Slide[] = [
           </div>
         </Rise>
         <Rise className="mt-5 rounded-[32px] bg-fill p-8">
-          <p className="text-[1.5rem] font-bold text-muted">✕ Never collected</p>
+          <p className="text-[1.5rem] font-bold text-warn">✕ Never collected</p>
           <p className={`mt-3 text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold ${Grey} line-through decoration-[3px]`}>
             &ldquo;Refactor the payments service so refunds…&rdquo;
           </p>
@@ -467,7 +469,9 @@ const slides: Slide[] = [
           <p className={`${Sub} mt-6 text-white`}>That&apos;s what Payback answers.</p>
         </Rise>
         <Rise>
-          <p className="display mt-14 text-[clamp(4.5rem,12vw,10rem)] text-white">Payback.</p>
+          <p className="display mt-14 text-[clamp(4.5rem,12vw,10rem)] text-white">
+            Payback<span className="text-[#4da3ff]">.</span>
+          </p>
         </Rise>
       </>
     ),
@@ -581,7 +585,7 @@ export default function Deck() {
         {/* Progress */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5">
           <motion.div
-            className={dark ? "h-full bg-white" : "h-full bg-black"}
+            className={dark ? "h-full bg-[#4da3ff]" : "h-full bg-accent"}
             animate={{ width: `${((index + 1) / slides.length) * 100}%` }}
             transition={{ type: "spring", bounce: 0, duration: 0.5 }}
           />

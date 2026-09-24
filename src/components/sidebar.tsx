@@ -43,7 +43,7 @@ export function TeamSelect() {
 export default function Sidebar() {
   const pathname = usePathname();
   const nav = [
-    { label: "Overview", href: "/", active: pathname === "/" },
+    { label: "Dashboard", href: "/", active: pathname === "/" },
     { label: "People", href: "/people", active: pathname.startsWith("/people") },
   ];
 
